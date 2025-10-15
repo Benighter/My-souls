@@ -1,0 +1,120 @@
+@use '../../styles/variables.scss' as *;
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  padding: $spacing-lg 0;
+
+  &__button {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: $spacing-sm $spacing-md;
+    background: transparent;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    color: $text-secondary;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:hover:not(:disabled) {
+      background-color: $bg-secondary;
+      border-color: $border-dark;
+      color: $text-primary;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+  }
+
+  &__pages {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+
+  &__page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 $spacing-sm;
+    background: transparent;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    color: $text-secondary;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:hover {
+      background-color: $bg-secondary;
+      border-color: $border-dark;
+      color: $text-primary;
+    }
+
+    &--active {
+      background-color: $primary-color;
+      border-color: $primary-color;
+      color: $text-white;
+
+      &:hover {
+        background-color: $primary-hover;
+        border-color: $primary-hover;
+      }
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+  }
+
+  &__ellipsis {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    color: $text-light;
+    font-size: $font-sm;
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: 768px) {
+  .pagination {
+    flex-wrap: wrap;
+
+    &__button {
+      font-size: $font-xs;
+      padding: $spacing-xs $spacing-sm;
+    }
+
+    &__page {
+      min-width: 32px;
+      height: 32px;
+      font-size: $font-xs;
+    }
+
+    &__ellipsis {
+      min-width: 32px;
+      height: 32px;
+    }
+  }
+}
+

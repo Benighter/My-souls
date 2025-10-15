@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user owns the resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Users collection - users can only read/write their own profile
+    match /users/{userId} {
+      // Allow read if authenticated and requesting own profile
+      allow read: if isOwner(userId);
+      
+      // Allow create if authenticated and creating own profile
+      allow create: if isOwner(userId) 
+                    && request.resource.data.keys().hasAll(['email', 'name', 'createdAt'])
+                    && request.resource.data.email is string
+                    && request.resource.data.name is string
+                    && request.resource.data.createdAt is string;
+      
+      // Allow update if authenticated and updating own profile
+      allow update: if isOwner(userId)
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                       .hasOnly(['name', 'email', 'profilePicture', 'updatedAt']);
+      
+      // Prevent deletion of user profiles
+      allow delete: if false;
+    }
+    
+    // Soul records collection - users can only access their own records
+    match /soulRecords/{recordId} {
+      // Allow read if authenticated and record belongs to user
+      allow read: if isAuthenticated() 
+                  && resource.data.userId == request.auth.uid;
+      
+      // Allow create if authenticated and userId matches auth user
+      allow create: if isAuthenticated()
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.keys().hasAll(['id', 'userId', 'dateWon', 'month', 'year', 'monthName', 'createdAt', 'updatedAt'])
+                    && request.resource.data.id is string
+                    && request.resource.data.userId is string
+                    && request.resource.data.dateWon is string
+                    && request.resource.data.month is string
+                    && request.resource.data.year is number
+                    && request.resource.data.monthName is string
+                    && request.resource.data.createdAt is string
+                    && request.resource.data.updatedAt is string;
+      
+      // Allow update if authenticated and record belongs to user
+      allow update: if isAuthenticated()
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == request.auth.uid;
+      
+      // Allow delete if authenticated and record belongs to user
+      allow delete: if isAuthenticated()
+                    && resource.data.userId == request.auth.uid;
+    }
+    
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

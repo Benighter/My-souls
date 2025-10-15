@@ -1,0 +1,88 @@
+@use '../../styles/variables.scss' as *;
+
+.month-navigator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-lg;
+  padding: $spacing-lg 0;
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    color: $text-secondary;
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:hover {
+      background-color: $bg-secondary;
+      border-color: $border-dark;
+      color: $text-primary;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+  }
+
+  &__display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-xs;
+    min-width: 200px;
+  }
+
+  &__month {
+    font-size: $font-2xl;
+    font-weight: $font-bold;
+    color: $text-primary;
+    margin: 0;
+    text-align: center;
+  }
+
+  &__today {
+    background: transparent;
+    border: none;
+    color: $primary-color;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    cursor: pointer;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-sm;
+    transition: all $transition-base;
+
+    &:hover {
+      background-color: rgba($primary-color, 0.1);
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: 768px) {
+  .month-navigator {
+    gap: $spacing-md;
+
+    &__display {
+      min-width: 150px;
+    }
+
+    &__month {
+      font-size: $font-xl;
+    }
+  }
+}
+

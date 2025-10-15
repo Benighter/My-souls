@@ -1,0 +1,134 @@
+@use '../../styles/variables.scss' as *;
+
+.settings {
+  min-height: 100vh;
+  background-color: $bg-secondary;
+
+  &__container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: $spacing-xl $spacing-lg;
+  }
+
+  &__header {
+    margin-bottom: $spacing-xl;
+  }
+
+  &__back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: $spacing-sm $spacing-md;
+    background: transparent;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    color: $text-secondary;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    cursor: pointer;
+    transition: all $transition-base;
+    margin-bottom: $spacing-lg;
+
+    svg {
+      transition: transform $transition-base;
+    }
+
+    &:hover {
+      background-color: $bg-secondary;
+      border-color: $border-dark;
+      color: $text-primary;
+
+      svg {
+        transform: translateX(-2px);
+      }
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+  }
+
+  &__title {
+    font-size: $font-3xl;
+    font-weight: $font-bold;
+    color: $text-primary;
+    margin: 0 0 $spacing-sm 0;
+  }
+
+  &__subtitle {
+    font-size: $font-base;
+    color: $text-secondary;
+    margin: 0;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+  }
+
+  &__section {
+    padding: $spacing-xl;
+  }
+
+  &__section-title {
+    font-size: $font-xl;
+    font-weight: $font-semibold;
+    color: $text-primary;
+    margin: 0 0 $spacing-lg 0;
+    padding-bottom: $spacing-md;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__success-message {
+    background-color: rgba($success-color, 0.1);
+    color: $success-color;
+    padding: $spacing-md;
+    border-radius: $radius-md;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    border: 1px solid rgba($success-color, 0.2);
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: $breakpoint-md) {
+  .settings {
+    &__container {
+      padding: $spacing-lg $spacing-md;
+    }
+
+    &__title {
+      font-size: $font-2xl;
+    }
+
+    &__section {
+      padding: $spacing-lg;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .settings {
+    &__container {
+      padding: $spacing-md;
+    }
+
+    &__title {
+      font-size: $font-xl;
+    }
+
+    &__section {
+      padding: $spacing-md;
+    }
+  }
+}
+

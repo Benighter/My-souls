@@ -1,0 +1,36 @@
+@use '../../styles/variables.scss' as *;
+
+.image-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-md;
+
+  &__preview {
+    margin-bottom: $spacing-sm;
+  }
+
+  &__input {
+    display: none;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &__error {
+    color: $danger-color;
+    font-size: $font-sm;
+    text-align: center;
+  }
+
+  &__hint {
+    color: $text-secondary;
+    font-size: $font-xs;
+    text-align: center;
+  }
+}
+

@@ -1,0 +1,24 @@
+import React from 'react';
+import './Card.scss';
+
+interface CardProps {
+  children: React.ReactNode;
+  className?: string;
+  onClick?: () => void;
+}
+
+const Card: React.FC<CardProps> = ({ children, className = '', onClick }) => {
+  return (
+    <div 
+      className={`card ${className}`.trim()} 
+      onClick={onClick}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
+    >
+      {children}
+    </div>
+  );
+};
+
+export default Card;
+

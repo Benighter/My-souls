@@ -1,0 +1,58 @@
+@use '../../styles/variables.scss' as *;
+
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: $bg-tertiary;
+  flex-shrink: 0;
+
+  &--small {
+    width: 32px;
+    height: 32px;
+  }
+
+  &--medium {
+    width: 40px;
+    height: 40px;
+  }
+
+  &--large {
+    width: 80px;
+    height: 80px;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, $primary-color 0%, $info-color 100%);
+  }
+
+  &__initials {
+    color: $text-white;
+    font-weight: $font-semibold;
+    font-size: 14px;
+    user-select: none;
+  }
+
+  &--small &__initials {
+    font-size: 12px;
+  }
+
+  &--large &__initials {
+    font-size: 28px;
+  }
+}
+

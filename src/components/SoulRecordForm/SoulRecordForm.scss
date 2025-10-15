@@ -1,0 +1,112 @@
+@use '../../styles/variables.scss' as *;
+
+.soul-record-form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 70vh;
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  &__content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xl;
+
+    // Custom scrollbar styling
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: $bg-secondary;
+      border-radius: $radius-sm;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $border-dark;
+      border-radius: $radius-sm;
+
+      &:hover {
+        background: $text-secondary;
+      }
+    }
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__section-title {
+    font-size: $font-lg;
+    font-weight: $font-semibold;
+    color: $text-primary;
+    margin: 0;
+    padding-bottom: $spacing-sm;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__image-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-lg;
+    background-color: $bg-secondary;
+    border-radius: $radius-md;
+  }
+
+  &__image-actions {
+    display: flex;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-md;
+  }
+
+  &__actions {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    gap: $spacing-sm;
+    justify-content: flex-end;
+    padding: $spacing-lg;
+    background-color: $bg-primary;
+    border-top: 1px solid $border-color;
+    margin-top: auto;
+    z-index: 10;
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: 768px) {
+  .soul-record-form {
+    &__row {
+      grid-template-columns: 1fr;
+    }
+
+    &__actions {
+      flex-direction: column-reverse;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}
+

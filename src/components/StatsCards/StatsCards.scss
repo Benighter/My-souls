@@ -1,0 +1,87 @@
+@use '../../styles/variables.scss' as *;
+
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xl;
+
+  &__card {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    padding: $spacing-xl;
+    transition: transform $transition-base, box-shadow $transition-base;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: $radius-lg;
+    flex-shrink: 0;
+
+    &--primary {
+      background: linear-gradient(135deg, $primary-color 0%, $info-color 100%);
+      color: $text-white;
+    }
+
+    &--secondary {
+      background: linear-gradient(135deg, $success-color 0%, #10b981 100%);
+      color: $text-white;
+    }
+  }
+
+  &__content {
+    flex: 1;
+  }
+
+  &__label {
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    color: $text-secondary;
+    margin: 0 0 $spacing-xs 0;
+  }
+
+  &__value {
+    font-size: $font-3xl;
+    font-weight: $font-bold;
+    color: $text-primary;
+    margin: 0 0 $spacing-xs 0;
+    line-height: 1;
+  }
+
+  &__subtitle {
+    font-size: $font-xs;
+    color: $text-light;
+    margin: 0;
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: 768px) {
+  .stats-cards {
+    grid-template-columns: 1fr;
+
+    &__card {
+      padding: $spacing-lg;
+    }
+
+    &__icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    &__value {
+      font-size: $font-2xl;
+    }
+  }
+}
+

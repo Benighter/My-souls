@@ -1,0 +1,256 @@
+@use '../../styles/variables.scss' as *;
+
+.soul-record-table {
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-3xl;
+    text-align: center;
+    color: $text-secondary;
+
+    svg {
+      color: $text-light;
+      margin-bottom: $spacing-lg;
+    }
+
+    h3 {
+      font-size: $font-xl;
+      font-weight: $font-semibold;
+      color: $text-primary;
+      margin: 0 0 $spacing-sm 0;
+    }
+
+    p {
+      font-size: $font-sm;
+      margin: 0;
+      max-width: 400px;
+    }
+  }
+
+  &__desktop {
+    display: block;
+    overflow-x: auto;
+  }
+
+  &__mobile {
+    display: none;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: $bg-primary;
+    border-radius: $radius-md;
+    overflow: hidden;
+
+    thead {
+      background-color: $bg-tertiary;
+
+      tr {
+        border-bottom: 2px solid $border-color;
+      }
+
+      th {
+        padding: $spacing-md $spacing-lg;
+        text-align: left;
+        font-size: $font-sm;
+        font-weight: $font-semibold;
+        color: $text-primary;
+        white-space: nowrap;
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid $border-color;
+        transition: background-color $transition-base;
+
+        &:hover {
+          background-color: $bg-secondary;
+        }
+
+        &:last-child {
+          border-bottom: none;
+        }
+      }
+
+      td {
+        padding: $spacing-md $spacing-lg;
+        font-size: $font-sm;
+        color: $text-secondary;
+        vertical-align: middle;
+      }
+    }
+  }
+
+  &__number {
+    font-weight: $font-semibold;
+    color: $text-primary;
+    width: 50px;
+  }
+
+  &__name-link {
+    background: none;
+    border: none;
+    color: $primary-color;
+    font-weight: $font-medium;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $primary-hover;
+      text-decoration: underline;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-xs;
+  }
+
+  &__action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &--view {
+      color: $info-color;
+
+      &:hover {
+        background-color: rgba($info-color, 0.1);
+        border-color: $info-color;
+      }
+    }
+
+    &--edit {
+      color: $warning-color;
+
+      &:hover {
+        background-color: rgba($warning-color, 0.1);
+        border-color: $warning-color;
+      }
+    }
+
+    &--delete {
+      color: $danger-color;
+
+      &:hover {
+        background-color: rgba($danger-color, 0.1);
+        border-color: $danger-color;
+      }
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+  }
+
+  &__card {
+    background-color: $bg-primary;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-md;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__card-header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-md;
+    padding-bottom: $spacing-md;
+    border-bottom: 1px solid $border-color;
+    position: relative;
+  }
+
+  &__card-number {
+    position: absolute;
+    top: -$spacing-sm;
+    right: 0;
+    background-color: $primary-color;
+    color: white;
+    font-size: $font-xs;
+    font-weight: $font-bold;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: 999px;
+    min-width: 28px;
+    text-align: center;
+  }
+
+  &__card-info {
+    flex: 1;
+
+    h4 {
+      font-size: $font-base;
+      font-weight: $font-semibold;
+      color: $text-primary;
+      margin: 0 0 $spacing-xs 0;
+    }
+
+    p {
+      font-size: $font-sm;
+      color: $text-secondary;
+      margin: 0;
+    }
+  }
+
+  &__card-details {
+    margin-bottom: $spacing-md;
+
+    p {
+      font-size: $font-sm;
+      color: $text-secondary;
+      margin: 0 0 $spacing-xs 0;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      strong {
+        color: $text-primary;
+        font-weight: $font-medium;
+      }
+    }
+  }
+
+  &__card-actions {
+    display: flex;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+
+    button {
+      flex: 1;
+      min-width: 80px;
+    }
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: 768px) {
+  .soul-record-table {
+    &__desktop {
+      display: none;
+    }
+
+    &__mobile {
+      display: block;
+    }
+  }
+}
+

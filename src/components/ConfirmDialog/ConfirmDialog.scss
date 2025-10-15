@@ -1,0 +1,141 @@
+@use '../../styles/variables.scss' as *;
+
+.confirm-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100; // Higher than regular modal
+  padding: $spacing-lg;
+  animation: fadeIn 0.2s ease;
+  backdrop-filter: blur(2px);
+}
+
+.confirm-dialog {
+  background-color: $bg-primary;
+  border-radius: $radius-xl;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  max-width: 400px;
+  width: 100%;
+  padding: $spacing-2xl;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xl;
+  animation: slideUp 0.3s ease;
+  text-align: center;
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    svg {
+      width: 64px;
+      height: 64px;
+    }
+  }
+
+  &--danger &__icon {
+    color: $danger-color;
+  }
+
+  &--warning &__icon {
+    color: $warning-color;
+  }
+
+  &--info &__icon {
+    color: $info-color;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+
+  &__title {
+    font-size: $font-xl;
+    font-weight: $font-bold;
+    color: $text-primary;
+    margin: 0;
+  }
+
+  &__message {
+    font-size: $font-base;
+    color: $text-secondary;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-sm;
+    width: 100%;
+    justify-content: center;
+
+    button {
+      flex: 1;
+      min-width: 100px;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: 768px) {
+  .confirm-dialog-overlay {
+    padding: $spacing-md;
+  }
+
+  .confirm-dialog {
+    padding: $spacing-xl;
+    max-width: 100%;
+
+    &__icon svg {
+      width: 56px;
+      height: 56px;
+    }
+
+    &__title {
+      font-size: $font-lg;
+    }
+
+    &__message {
+      font-size: $font-sm;
+    }
+
+    &__actions {
+      flex-direction: column-reverse;
+      
+      button {
+        width: 100%;
+      }
+    }
+  }
+}
+

@@ -1,0 +1,59 @@
+@use '../../styles/variables.scss' as *;
+
+.soul-record-detail-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 70vh;
+
+  &__content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0;
+    
+    // Custom scrollbar styling
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: $bg-secondary;
+      border-radius: $radius-sm;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: $border-dark;
+      border-radius: $radius-sm;
+      
+      &:hover {
+        background: $text-secondary;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-sm;
+    justify-content: flex-end;
+    padding-top: $spacing-lg;
+    margin-top: $spacing-lg;
+    border-top: 2px solid $border-color;
+    background-color: $bg-primary;
+    flex-shrink: 0;
+  }
+}
+
+// Mobile responsiveness
+@media (max-width: 768px) {
+  .soul-record-detail-view {
+    &__actions {
+      flex-direction: column-reverse;
+      
+      button {
+        width: 100%;
+      }
+    }
+  }
+}
+

@@ -1,0 +1,84 @@
+@use '../../styles/variables.scss' as *;
+
+.image-cropper {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+
+  &__input {
+    display: none;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-md;
+    padding: $spacing-2xl;
+    border: 2px dashed $border-color;
+    border-radius: $radius-lg;
+    background-color: $bg-secondary;
+    color: $text-secondary;
+    text-align: center;
+
+    svg {
+      color: $text-light;
+    }
+
+    p {
+      margin: 0;
+      font-size: $font-sm;
+    }
+  }
+
+  &__crop-container {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__instructions {
+    font-size: $font-sm;
+    color: $text-secondary;
+    text-align: center;
+    margin: 0;
+    padding: $spacing-sm;
+    background-color: $bg-tertiary;
+    border-radius: $radius-sm;
+  }
+
+  &__image {
+    max-width: 100%;
+    max-height: 400px;
+    display: block;
+  }
+
+  &__change-btn {
+    align-self: center;
+  }
+
+  &__error {
+    color: $danger-color;
+    font-size: $font-sm;
+    text-align: center;
+    padding: $spacing-sm;
+    background-color: rgba($danger-color, 0.1);
+    border-radius: $radius-sm;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-sm;
+    justify-content: flex-end;
+    padding-top: $spacing-md;
+    border-top: 1px solid $border-color;
+  }
+}
+
