@@ -15,44 +15,83 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 64px;
+    height: 72px;
+    position: relative;
+  }
+
+  &__spacer {
+    // Empty spacer for grid layout balance
+    display: none;
   }
 
   &__brand {
     display: flex;
     align-items: center;
-    gap: $spacing-sm;
+    justify-content: center;
+    gap: $spacing-md;
     background: transparent;
     border: none;
     cursor: pointer;
-    padding: $spacing-xs;
-    border-radius: $radius-md;
+    padding: $spacing-sm $spacing-lg;
+    border-radius: $radius-lg;
     transition: all $transition-base;
+    position: relative;
 
     &:hover {
-      background-color: $bg-secondary;
+      background-color: rgba(139, 92, 246, 0.05);
+      transform: translateY(-1px);
     }
 
     &:focus {
       outline: none;
-      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+    }
+
+    &:active {
+      transform: translateY(0);
     }
   }
 
   &__logo {
     flex-shrink: 0;
-    transition: transform $transition-base;
+    transition: all $transition-base;
+    filter: drop-shadow(0 2px 8px rgba(139, 92, 246, 0.3));
 
     .navigation__brand:hover & {
-      transform: scale(1.05);
+      transform: scale(1.08) rotate(5deg);
+      filter: drop-shadow(0 4px 12px rgba(139, 92, 246, 0.5));
     }
   }
 
   &__title {
-    font-size: $font-xl;
-    font-weight: $font-bold;
-    color: $text-primary;
+    font-size: $font-2xl;
+    font-weight: 800;
+    background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #EC4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.5px;
     margin: 0;
+    position: relative;
+
+    // Subtle text shadow for depth
+    &::before {
+      content: 'My Soul';
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #EC4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: blur(8px);
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .navigation__brand:hover & {
+      letter-spacing: 1px;
+    }
   }
 
   &__user {
@@ -177,11 +216,35 @@
   .navigation {
     &__container {
       padding: 0 $spacing-md;
-      height: 56px;
+      height: 64px;
+      grid-template-columns: auto 1fr auto;
+    }
+
+    &__spacer {
+      display: none;
+    }
+
+    &__brand {
+      gap: $spacing-sm;
+      padding: $spacing-xs $spacing-sm;
+      grid-column: 2;
+    }
+
+    &__logo {
+      width: 32px;
+      height: 32px;
     }
 
     &__title {
-      font-size: $font-lg;
+      font-size: $font-xl;
+
+      &::before {
+        display: none; // Remove blur effect on mobile for performance
+      }
+    }
+
+    &__user {
+      grid-column: 3;
     }
 
     &__user-name {

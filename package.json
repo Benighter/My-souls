@@ -1,5 +1,5 @@
 {
-  "name": "soul-tracker",
+  "name": "my-soul",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
@@ -7,10 +7,10 @@
     "build": "tsc && vite build",
     "preview": "vite preview"
   },
-  "keywords": [],
+  "keywords": ["soul tracking", "spiritual journey", "faith", "evangelism"],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "A beautiful mobile-first web application for tracking your spiritual journey and souls won",
   "dependencies": {
     "firebase": "^12.4.0",
     "react": "^19.1.1",

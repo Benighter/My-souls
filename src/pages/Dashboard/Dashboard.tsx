@@ -263,7 +263,7 @@ const Dashboard: React.FC = () => {
 
       <div className="dashboard-content">
         <div className="dashboard-header">
-          <h1 className="dashboard-title">Soul Tracker Dashboard</h1>
+          <h1 className="dashboard-title">My Soul Dashboard</h1>
           <Button onClick={() => setShowAddModal(true)}>
             + Add Soul Record
           </Button>

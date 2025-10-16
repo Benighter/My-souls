@@ -44,29 +44,35 @@ const Navigation: React.FC = () => {
   return (
     <nav className="navigation">
       <div className="navigation__container">
+        {/* Spacer for layout balance */}
+        <div className="navigation__spacer"></div>
+
+        {/* Centered Brand */}
         <button
           className="navigation__brand"
           onClick={() => navigate('/dashboard')}
           aria-label="Go to dashboard"
         >
-          <svg className="navigation__logo" width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <circle cx="16" cy="16" r="14" fill="url(#gradient1)" />
+          <svg className="navigation__logo" width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" fill="url(#soulGradient)" />
             <path
-              d="M16 8C16 8 12 12 12 16C12 18.2091 13.7909 20 16 20C18.2091 20 20 18.2091 20 16C20 12 16 8 16 8Z"
+              d="M20 10C20 10 15 15 15 20C15 22.7614 17.2386 25 20 25C22.7614 25 25 22.7614 25 20C25 15 20 10 20 10Z"
               fill="white"
-              opacity="0.9"
+              opacity="0.95"
             />
-            <circle cx="16" cy="16" r="3" fill="white" />
+            <circle cx="20" cy="20" r="4" fill="white" />
             <defs>
-              <linearGradient id="gradient1" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#2563eb" />
-                <stop offset="1" stopColor="#0284c7" />
+              <linearGradient id="soulGradient" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#8B5CF6" />
+                <stop offset="0.5" stopColor="#7C3AED" />
+                <stop offset="1" stopColor="#EC4899" />
               </linearGradient>
             </defs>
           </svg>
-          <span className="navigation__title">Soul Tracker</span>
+          <span className="navigation__title">My Soul</span>
         </button>
 
+        {/* User Profile */}
         <div className="navigation__user" ref={dropdownRef}>
           <button 
             className="navigation__profile-button"

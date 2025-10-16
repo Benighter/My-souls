@@ -1,6 +1,6 @@
-# Soul Tracker
+# My Soul
 
-A mobile-first web application for tracking souls won per month, built with React, TypeScript, and SCSS.
+A beautiful mobile-first web application for tracking your spiritual journey and souls won per month, built with React, TypeScript, and SCSS.
 
 ## Features
 
@@ -23,7 +23,7 @@ A mobile-first web application for tracking souls won per month, built with Reac
 ## Project Structure
 
 ```
-soul-tracker/
+my-soul/
 ├── src/
 │   ├── components/          # Reusable UI components
 │   │   ├── Button/
@@ -61,7 +61,7 @@ soul-tracker/
 
 1. Navigate to the project directory:
 ```bash
-cd "Soul tracker"
+cd "My Soul"
 ```
 
 2. Install dependencies (already done):
@@ -157,5 +157,5 @@ ISC
 
 ---
 
-Built with ❤️ for tracking souls won
+Built with ❤️ for tracking your spiritual journey
 

@@ -1,5 +1,6 @@
 import { SoulRecord, SoulRecordFormData } from '../types';
 import { firestoreService } from './firestoreService';
+import firebaseStorageService from './firebaseStorageService';
 import { parseMonth } from '../utils/dateUtils';
 
 /**
@@ -51,15 +52,25 @@ class SoulRecordService {
       profilePicturePreview: formData.profilePicture?.substring(0, 50)
     });
 
+    const recordId = this.generateRecordId();
+
+    // Upload profile picture to Firebase Storage if it's base64
+    let profilePictureUrl = formData.profilePicture;
+    if (formData.profilePicture && firebaseStorageService.isBase64Image(formData.profilePicture)) {
+      console.log('📤 Uploading soul record picture to Firebase Storage...');
+      profilePictureUrl = await firebaseStorageService.uploadSoulRecordPicture(userId, recordId, formData.profilePicture);
+      console.log('✅ Soul record picture uploaded, URL:', profilePictureUrl);
+    }
+
     const dateWon = new Date(formData.dateWon);
     const month = `${dateWon.getFullYear()}-${String(dateWon.getMonth() + 1).padStart(2, '0')}`;
     const { year, monthName } = parseMonth(month);
 
     const record: SoulRecord = {
-      id: this.generateRecordId(),
+      id: recordId,
       userId,
       dateWon: formData.dateWon,
-      profilePicture: formData.profilePicture,
+      profilePicture: profilePictureUrl,
       firstName: formData.firstName,
       surname: formData.surname,
       contactNumber: formData.contactNumber,
@@ -76,7 +87,7 @@ class SoulRecordService {
     console.log('💾 soulRecordService: Created record object:', {
       id: record.id,
       hasProfilePicture: !!record.profilePicture,
-      profilePictureLength: record.profilePicture?.length || 0
+      profilePictureIsUrl: firebaseStorageService.isFirebaseStorageUrl(record.profilePicture || '')
     });
 
     try {
@@ -118,6 +129,14 @@ class SoulRecordService {
         hasProfilePicture: !!existingRecord.profilePicture
       });
 
+      // Upload profile picture to Firebase Storage if it's base64
+      let profilePictureUrl = formData.profilePicture;
+      if (formData.profilePicture && firebaseStorageService.isBase64Image(formData.profilePicture)) {
+        console.log('📤 Uploading soul record picture to Firebase Storage...');
+        profilePictureUrl = await firebaseStorageService.uploadSoulRecordPicture(existingRecord.userId, recordId, formData.profilePicture);
+        console.log('✅ Soul record picture uploaded, URL:', profilePictureUrl);
+      }
+
       const dateWon = new Date(formData.dateWon);
       const month = `${dateWon.getFullYear()}-${String(dateWon.getMonth() + 1).padStart(2, '0')}`;
       const { year, monthName } = parseMonth(month);
@@ -125,7 +144,7 @@ class SoulRecordService {
       const updatedRecord: SoulRecord = {
         ...existingRecord,
         dateWon: formData.dateWon,
-        profilePicture: formData.profilePicture,
+        profilePicture: profilePictureUrl,
         firstName: formData.firstName,
         surname: formData.surname,
         contactNumber: formData.contactNumber,
@@ -141,7 +160,7 @@ class SoulRecordService {
       console.log('💾 soulRecordService: Updated record object:', {
         id: updatedRecord.id,
         hasProfilePicture: !!updatedRecord.profilePicture,
-        profilePictureLength: updatedRecord.profilePicture?.length || 0
+        profilePictureIsUrl: firebaseStorageService.isFirebaseStorageUrl(updatedRecord.profilePicture || '')
       });
 
       await firestoreService.updateSoulRecord(recordId, updatedRecord);

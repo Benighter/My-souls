@@ -65,7 +65,7 @@ const Login: React.FC = () => {
     <div className="login-page">
       <div className="login-container">
         <div className="login-header">
-          <h1 className="login-title">Soul Tracker</h1>
+          <h1 className="login-title">My Soul</h1>
           <p className="login-subtitle">Sign in to your account</p>
         </div>
 

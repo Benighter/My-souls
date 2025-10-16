@@ -83,7 +83,7 @@ const Register: React.FC = () => {
     <div className="register-page">
       <div className="register-container">
         <div className="register-header">
-          <h1 className="register-title">Soul Tracker</h1>
+          <h1 className="register-title">My Soul</h1>
           <p className="register-subtitle">Create your account</p>
         </div>
 

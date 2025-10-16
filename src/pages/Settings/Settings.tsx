@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { authService } from '../../services/authService';
+import firebaseStorageService from '../../services/firebaseStorageService';
 import Navigation from '../../components/Navigation/Navigation';
 import Card from '../../components/Card/Card';
 import Input from '../../components/Input/Input';
@@ -47,8 +48,17 @@ const Settings: React.FC = () => {
     if (!user) return;
 
     try {
+      // If it's a base64 image, upload to Firebase Storage first
+      let imageUrl = newProfilePicture;
+
+      if (firebaseStorageService.isBase64Image(newProfilePicture)) {
+        console.log('📤 Uploading profile picture to Firebase Storage...');
+        imageUrl = await firebaseStorageService.uploadProfilePicture(user.id, newProfilePicture);
+        console.log('✅ Profile picture uploaded, URL:', imageUrl);
+      }
+
       const result = await authService.updateUserProfile(user.id, {
-        profilePicture: newProfilePicture
+        profilePicture: imageUrl
       });
 
       if (result.success && result.user) {
@@ -57,6 +67,7 @@ const Settings: React.FC = () => {
       }
     } catch (error) {
       console.error('Failed to update profile picture:', error);
+      setProfileErrors({ general: 'Failed to upload profile picture. Please try again.' });
     }
   };
 
@@ -112,10 +123,20 @@ const Settings: React.FC = () => {
     setIsUpdatingProfile(true);
 
     try {
+      // If profile picture is base64, upload to Firebase Storage first
+      let imageUrl = profilePicture;
+
+      if (profilePicture && firebaseStorageService.isBase64Image(profilePicture)) {
+        console.log('📤 Uploading profile picture to Firebase Storage...');
+        imageUrl = await firebaseStorageService.uploadProfilePicture(user.id, profilePicture);
+        console.log('✅ Profile picture uploaded, URL:', imageUrl);
+        setProfilePicture(imageUrl); // Update local state with URL
+      }
+
       const result = await authService.updateUserProfile(user.id, {
         name: name.trim(),
         email: email.trim(),
-        profilePicture
+        profilePicture: imageUrl
       });
 
       if (result.success && result.user) {
@@ -128,6 +149,7 @@ const Settings: React.FC = () => {
         setProfileErrors({ email: result.error || 'Failed to update profile' });
       }
     } catch (error) {
+      console.error('Profile update error:', error);
       setProfileErrors({ email: 'An error occurred. Please try again.' });
     } finally {
       setIsUpdatingProfile(false);

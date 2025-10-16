@@ -13,8 +13,10 @@
 
 .dashboard-header {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: $spacing-lg;
   margin-bottom: $spacing-xl;
 }
 
